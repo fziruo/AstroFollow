@@ -1,0 +1,172 @@
+{
+  "schema": "astrofollow.scenario/v1",
+  "run_id": "wide-field-01",
+  "epoch_utc": "2030-01-01T00:00:00Z",
+  "horizon_ms": 26000,
+  "acquisition_ms": 0,
+  "continuation_ms": 0,
+  "lookahead_ms": 3000,
+  "satellites": {
+    "A": {
+      "role": "VIS",
+      "capacity_kb": 8000,
+      "power": {
+        "capacity_wh": 4,
+        "initial_wh": 3,
+        "base_w": 15,
+        "solar_w": 60,
+        "slew_w": 30,
+        "radio_w": 50,
+        "cpu_w": 1
+      },
+      "attitude": {
+        "rate_deg_s": 10,
+        "accel_deg_s2": 3,
+        "settle_ms": 500
+      },
+      "processor": null,
+      "sunlit": [
+        [
+          0,
+          26000
+        ]
+      ]
+    }
+  },
+  "stations": {
+    "G": {
+      "reserved": []
+    }
+  },
+  "links": [
+    {
+      "sat": "A",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          18000,
+          26000
+        ]
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "WEST",
+      "source_class": "FIELD",
+      "ra_deg": 359,
+      "dec_deg": 0,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 18000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 4000,
+      "ttl_ms": 18000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            18000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "EAST",
+      "source_class": "FIELD",
+      "ra_deg": 2,
+      "dec_deg": 0,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 18000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 4000,
+      "ttl_ms": 18000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            18000
+          ]
+        ]
+      }
+    }
+  ],
+  "extensions": {
+    "fields": {
+      "pointings": {
+        "WEST": 2,
+        "EAST": 2
+      },
+      "targets": [
+        {
+          "id": "FLASH",
+          "ra_deg": 358,
+          "dec_deg": 0,
+          "release_ms": 0,
+          "close_ms": 18000,
+          "visits": 1,
+          "gap_ms": 0,
+          "min_exposure_ms": 4000
+        },
+        {
+          "id": "VARIABLE",
+          "ra_deg": 359,
+          "dec_deg": 1,
+          "release_ms": 0,
+          "close_ms": 18000,
+          "visits": 1,
+          "gap_ms": 0,
+          "min_exposure_ms": 4000
+        },
+        {
+          "id": "REPEAT",
+          "ra_deg": 0.5,
+          "dec_deg": 0,
+          "release_ms": 0,
+          "close_ms": 18000,
+          "visits": 2,
+          "gap_ms": 6000,
+          "min_exposure_ms": 4000
+        },
+        {
+          "id": "TRANSIENT",
+          "ra_deg": 3,
+          "dec_deg": 0,
+          "release_ms": 0,
+          "close_ms": 18000,
+          "visits": 1,
+          "gap_ms": 0,
+          "min_exposure_ms": 4000
+        },
+        {
+          "id": "ALERT",
+          "ra_deg": 2,
+          "dec_deg": 1,
+          "release_ms": 8500,
+          "close_ms": 18000,
+          "visits": 1,
+          "gap_ms": 0,
+          "min_exposure_ms": 4000
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"run_id":"wide-field-01","decision_id":"1@0","select":["obs/WEST/A"]}
+{"run_id":"wide-field-01","decision_id":"2@4000","select":["obs/EAST/A"]}
+{"run_id":"wide-field-01","decision_id":"3@15000","select":[]}
+{"run_id":"wide-field-01","decision_id":"4@18000","select":["tx/WEST.1.A/G"]}
+{"run_id":"wide-field-01","decision_id":"5@22000","select":["tx/EAST.1.A/G"]}

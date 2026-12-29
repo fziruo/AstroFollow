@@ -1,0 +1,161 @@
+{
+  "schema": "astrofollow.scenario/v1",
+  "run_id": "synthetic_orbit",
+  "epoch_utc": "2024-01-01T00:00:00Z",
+  "horizon_ms": 6000000,
+  "acquisition_ms": 5000,
+  "continuation_ms": 0,
+  "lookahead_ms": 60000,
+  "satellites": {
+    "A": {
+      "role": "optical",
+      "capacity_kb": 1200000,
+      "power": {
+        "capacity_wh": 80,
+        "initial_wh": 75,
+        "base_w": 10,
+        "solar_w": 50,
+        "slew_w": 20,
+        "radio_w": 40,
+        "cpu_w": 2
+      },
+      "attitude": {
+        "rate_deg_s": 3,
+        "accel_deg_s2": 1,
+        "settle_ms": 2000
+      },
+      "processor": {
+        "rate_kb_s": 4000,
+        "size_ratio": 0.5,
+        "fidelity": 0.98
+      },
+      "sunlit": [
+        [
+          1354765,
+          4982109
+        ]
+      ]
+    },
+    "B": {
+      "role": "infrared",
+      "capacity_kb": 1000000,
+      "power": {
+        "capacity_wh": 60,
+        "initial_wh": 55,
+        "base_w": 10,
+        "solar_w": 40,
+        "slew_w": 20,
+        "radio_w": 35,
+        "cpu_w": 2
+      },
+      "attitude": {
+        "rate_deg_s": 2,
+        "accel_deg_s2": 0.8,
+        "settle_ms": 3000
+      },
+      "processor": null,
+      "sunlit": [
+        [
+          1418515,
+          5045859
+        ]
+      ]
+    }
+  },
+  "stations": {
+    "G": {
+      "reserved": []
+    }
+  },
+  "links": [
+    {
+      "sat": "A",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          0,
+          272578
+        ]
+      ]
+    },
+    {
+      "sat": "B",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          0,
+          338906
+        ]
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "PULSE",
+      "source_class": "GRB",
+      "ra_deg": 110,
+      "dec_deg": 10,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 300000,
+      "exposure_ms": 30000,
+      "exposure_w": 30,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 30000,
+      "ttl_ms": 180000,
+      "teams": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            1739140
+          ],
+          [
+            4451953,
+            6000000
+          ]
+        ],
+        "B": [
+          [
+            0,
+            1802968
+          ],
+          [
+            4515703,
+            6000000
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "geometry": {
+      "backend": "sgp4-astropy/v1",
+      "parameters": {
+        "step_ms": 20000,
+        "refine_ms": 100,
+        "earth_radius_km": 6378.137,
+        "earth_margin_deg": 18.0,
+        "sun_avoid_deg": 45.0,
+        "moon_avoid_deg": 15.0
+      },
+      "input_sha256": "06745b0d08392145aaa53cd6daa1f45c1b9091153fb7617c0a05573749080668",
+      "astropy": "7.0.0",
+      "sgp4": "2.25",
+      "numpy": "1.26.4",
+      "iers_b": "0.2026.5.4.1.4.54",
+      "iers_predictions": false,
+      "target_frame": "ICRS",
+      "shadow": "point-source",
+      "sampling": "bracketed edges, inward rounding; sub-step transitions can be missed"
+    }
+  }
+}

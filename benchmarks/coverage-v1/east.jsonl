@@ -1,0 +1,6 @@
+{"run_id":"localization-01","decision_id":"1@0","select":["obs/WEST/A"]}
+{"run_id":"localization-01","decision_id":"2@4000","select":[]}
+{"run_id":"localization-01","decision_id":"3@8000","select":["obs/EAST/A"]}
+{"run_id":"localization-01","decision_id":"4@15000","select":[]}
+{"run_id":"localization-01","decision_id":"5@18000","select":["tx/WEST.1.A/G"]}
+{"run_id":"localization-01","decision_id":"6@22000","select":["tx/EAST.1.A/G"]}

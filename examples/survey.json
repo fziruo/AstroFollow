@@ -1,0 +1,203 @@
+{
+  "schema": "astrofollow.scenario/v1",
+  "run_id": "paired-01",
+  "epoch_utc": "2030-01-01T00:00:00Z",
+  "horizon_ms": 24000,
+  "acquisition_ms": 0,
+  "continuation_ms": 0,
+  "lookahead_ms": 0,
+  "satellites": {
+    "A": {
+      "role": "VIS",
+      "capacity_kb": 10000,
+      "power": {
+        "capacity_wh": 4,
+        "initial_wh": 3,
+        "base_w": 15,
+        "solar_w": 60,
+        "slew_w": 30,
+        "radio_w": 50,
+        "cpu_w": 1
+      },
+      "attitude": {
+        "rate_deg_s": 10,
+        "accel_deg_s2": 2,
+        "settle_ms": 100
+      },
+      "processor": {
+        "rate_kb_s": 2000,
+        "size_ratio": 0.5,
+        "fidelity": 0.95
+      },
+      "sunlit": [
+        [
+          0,
+          10000
+        ],
+        [
+          19000,
+          24000
+        ]
+      ]
+    },
+    "B": {
+      "role": "IR",
+      "capacity_kb": 8000,
+      "power": {
+        "capacity_wh": 4,
+        "initial_wh": 3,
+        "base_w": 15,
+        "solar_w": 60,
+        "slew_w": 30,
+        "radio_w": 50,
+        "cpu_w": 1
+      },
+      "attitude": {
+        "rate_deg_s": 10,
+        "accel_deg_s2": 2,
+        "settle_ms": 100
+      },
+      "processor": {
+        "rate_kb_s": 3000,
+        "size_ratio": 0.5,
+        "fidelity": 0.95
+      },
+      "sunlit": [
+        [
+          0,
+          10000
+        ],
+        [
+          19000,
+          24000
+        ]
+      ]
+    }
+  },
+  "stations": {
+    "G": {
+      "reserved": []
+    }
+  },
+  "links": [
+    {
+      "sat": "A",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          4000,
+          7000
+        ],
+        [
+          10000,
+          24000
+        ]
+      ]
+    },
+    {
+      "sat": "B",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          6000,
+          17000
+        ]
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "BURST",
+      "source_class": "GRB",
+      "ra_deg": 15.5,
+      "dec_deg": 40,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 9000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 6000,
+      "ttl_ms": 14000,
+      "teams": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            12000
+          ]
+        ],
+        "B": [
+          [
+            0,
+            9000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WATCH",
+      "source_class": "VARIABLE",
+      "ra_deg": 85,
+      "dec_deg": -12,
+      "roll_deg": 0,
+      "release_ms": 5000,
+      "close_ms": 23000,
+      "exposure_ms": 3000,
+      "exposure_w": 35,
+      "visits": 2,
+      "gap_ms": 4000,
+      "volume_kb": 4000,
+      "ttl_ms": 4000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            5000,
+            23000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "FADE",
+      "source_class": "TRANSIENT",
+      "ra_deg": 210,
+      "dec_deg": 8,
+      "roll_deg": 0,
+      "release_ms": 19000,
+      "close_ms": 21000,
+      "exposure_ms": 2000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 2000,
+      "ttl_ms": 3000,
+      "teams": [
+        [
+          "B"
+        ]
+      ],
+      "visibility": {
+        "B": [
+          [
+            19000,
+            21000
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the version and scenario used."
+title: "AstroFollow: Time-domain astronomy follow-up and data delivery simulator"
+type: software
+authors:
+  - name: "fziruo"
+version: "0.4.0"
+license: MIT
+keywords:
+  - astronomy
+  - transient alerts
+  - simulation
+  - spacecraft scheduling

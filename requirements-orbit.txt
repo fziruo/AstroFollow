@@ -1,0 +1,6 @@
+# Offline geometry reference environment (Python 3.11)
+astropy==7.0.0
+astropy-iers-data==0.2026.5.4.1.4.54
+numpy==1.26.4
+sgp4==2.25
+pyerfa==2.0.1.5

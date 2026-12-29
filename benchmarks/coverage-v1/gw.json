@@ -1,0 +1,229 @@
+{
+  "schema": "astrofollow.scenario/v1",
+  "run_id": "localization-01",
+  "epoch_utc": "2030-01-01T00:00:00Z",
+  "horizon_ms": 26000,
+  "acquisition_ms": 0,
+  "continuation_ms": 0,
+  "lookahead_ms": 3000,
+  "satellites": {
+    "A": {
+      "role": "VIS",
+      "capacity_kb": 8000,
+      "power": {
+        "capacity_wh": 4,
+        "initial_wh": 3,
+        "base_w": 15,
+        "solar_w": 60,
+        "slew_w": 30,
+        "radio_w": 50,
+        "cpu_w": 1
+      },
+      "attitude": {
+        "rate_deg_s": 10,
+        "accel_deg_s2": 3,
+        "settle_ms": 500
+      },
+      "processor": null,
+      "sunlit": [
+        [
+          0,
+          26000
+        ]
+      ]
+    }
+  },
+  "stations": {
+    "G": {
+      "reserved": []
+    }
+  },
+  "links": [
+    {
+      "sat": "A",
+      "station": "G",
+      "rate_kb_s": 1000,
+      "windows": [
+        [
+          18000,
+          26000
+        ]
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "WEST",
+      "source_class": "GW",
+      "ra_deg": 99,
+      "dec_deg": 0,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 18000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 4000,
+      "ttl_ms": 16000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            18000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "EAST",
+      "source_class": "GW",
+      "ra_deg": 102,
+      "dec_deg": 0,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 18000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 4000,
+      "ttl_ms": 16000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            18000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "SIDE",
+      "source_class": "GW",
+      "ra_deg": 96,
+      "dec_deg": 0,
+      "roll_deg": 0,
+      "release_ms": 0,
+      "close_ms": 18000,
+      "exposure_ms": 4000,
+      "exposure_w": 35,
+      "visits": 1,
+      "gap_ms": 0,
+      "volume_kb": 4000,
+      "ttl_ms": 16000,
+      "teams": [
+        [
+          "A"
+        ]
+      ],
+      "visibility": {
+        "A": [
+          [
+            0,
+            18000
+          ]
+        ]
+      }
+    }
+  ],
+  "extensions": {
+    "gw": {
+      "pointings": {
+        "WEST": 2,
+        "EAST": 2,
+        "SIDE": 2
+      },
+      "maps": [
+        {
+          "id": "initial",
+          "release_ms": 0,
+          "pixels": [
+            {
+              "id": "initial-1",
+              "ra_deg": 98.5,
+              "dec_deg": 0,
+              "probability": 0.35
+            },
+            {
+              "id": "initial-2",
+              "ra_deg": 100.5,
+              "dec_deg": 0,
+              "probability": 0.25
+            },
+            {
+              "id": "initial-3",
+              "ra_deg": 103,
+              "dec_deg": 0,
+              "probability": 0.1
+            },
+            {
+              "id": "initial-4",
+              "ra_deg": 96.5,
+              "dec_deg": 0,
+              "probability": 0.25
+            },
+            {
+              "id": "initial-5",
+              "ra_deg": 108,
+              "dec_deg": 0,
+              "probability": 0.05
+            }
+          ]
+        },
+        {
+          "id": "revision",
+          "release_ms": 8000,
+          "pixels": [
+            {
+              "id": "revision-1",
+              "ra_deg": 98.75,
+              "dec_deg": 0,
+              "probability": 0.15
+            },
+            {
+              "id": "revision-2",
+              "ra_deg": 100.25,
+              "dec_deg": 0,
+              "probability": 0.2
+            },
+            {
+              "id": "revision-3",
+              "ra_deg": 102.5,
+              "dec_deg": 0,
+              "probability": 0.3
+            },
+            {
+              "id": "revision-4",
+              "ra_deg": 103.5,
+              "dec_deg": 0,
+              "probability": 0.25
+            },
+            {
+              "id": "revision-5",
+              "ra_deg": 96,
+              "dec_deg": 0,
+              "probability": 0.05
+            },
+            {
+              "id": "revision-6",
+              "ra_deg": 108,
+              "dec_deg": 0,
+              "probability": 0.05
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

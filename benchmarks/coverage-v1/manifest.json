@@ -1,0 +1,138 @@
+{
+  "schema": "astrofollow.coverage-benchmark/v1",
+  "id": "coverage-01",
+  "cases": [
+    {
+      "id": "early",
+      "scenario": "fields",
+      "scenario_sha256": "2a3f20f7d7ac2b33d14881ac33d84449279870a38533df1ef38246b8bc75b27e",
+      "replies_sha256": "249cbd8def2cf7191786946889f606523ace8fb47a01d517a9ee6a1ef424db52",
+      "actions_sha256": "52b3c88026290fe8e47290d331f448a59c3a165c58e5763c46a059dae7a15fce",
+      "extensions_sha256": "7330b62eca673fbac69c8539914d4d266f8c5be8fd8782732a9f439c7eb6297b",
+      "expected": {
+        "requests": 2,
+        "requested_visits": 2,
+        "observed_requests": 2,
+        "completed_visits": 2,
+        "complete_on_time_visits": 2,
+        "generated": 2,
+        "on_time": 2,
+        "delivered": 2,
+        "late": 0,
+        "pending": 0,
+        "pending_kb": 0,
+        "sent_kb": 8000,
+        "processed": 0,
+        "extensions": {
+          "fields": {
+            "targets": 5,
+            "requested_visits": 6,
+            "observed_visits": 4,
+            "delivered_visits": 4,
+            "on_time_visits": 4,
+            "completed_targets": 3,
+            "delivered_targets": 3,
+            "on_time_targets": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "revisit",
+      "scenario": "fields",
+      "scenario_sha256": "2a3f20f7d7ac2b33d14881ac33d84449279870a38533df1ef38246b8bc75b27e",
+      "replies_sha256": "9e317e180e23ce689cf4105dfe23b5d2150b6ff3a41dfb616b89e8c605b99e19",
+      "actions_sha256": "e577acbfe31879816616546246ac812d28cf6496ad2b50a2f9206845f5ba8d83",
+      "extensions_sha256": "266d40b2d60c0addf655c266209df926c82f75b0797c81a63f095ffb09835fe2",
+      "expected": {
+        "requests": 2,
+        "requested_visits": 2,
+        "observed_requests": 2,
+        "completed_visits": 2,
+        "complete_on_time_visits": 2,
+        "generated": 2,
+        "on_time": 2,
+        "delivered": 2,
+        "late": 0,
+        "pending": 0,
+        "pending_kb": 0,
+        "sent_kb": 8000,
+        "processed": 0,
+        "extensions": {
+          "fields": {
+            "targets": 5,
+            "requested_visits": 6,
+            "observed_visits": 6,
+            "delivered_visits": 6,
+            "on_time_visits": 6,
+            "completed_targets": 5,
+            "delivered_targets": 5,
+            "on_time_targets": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "side",
+      "scenario": "gw",
+      "scenario_sha256": "f2c59bbd8cc01760d94b269bb9068da3bd259824af3126feb589bfcd36daa513",
+      "replies_sha256": "e93dd5f164c07ec3b666144986900cfa3a2b3c0df30e43e402e36aac8d2bc90d",
+      "actions_sha256": "d3d2fdf1caac5bc1133e98ef64134f1f81c1ba49d31fbcfc537bbd04e0c9fdf1",
+      "extensions_sha256": "3d4621a4e70349db77fb91fb3a0d10dd657cb5abfc9bcfc63ec4dea55a9c40b5",
+      "expected": {
+        "requests": 3,
+        "requested_visits": 3,
+        "observed_requests": 2,
+        "completed_visits": 2,
+        "complete_on_time_visits": 1,
+        "generated": 2,
+        "on_time": 1,
+        "delivered": 2,
+        "late": 1,
+        "pending": 0,
+        "pending_kb": 0,
+        "sent_kb": 8000,
+        "processed": 0,
+        "extensions": {
+          "gw": {
+            "exposures": 2,
+            "covered_probability": 0.4,
+            "delivered_probability": 0.4,
+            "on_time_probability": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": "east",
+      "scenario": "gw",
+      "scenario_sha256": "f2c59bbd8cc01760d94b269bb9068da3bd259824af3126feb589bfcd36daa513",
+      "replies_sha256": "042d07bb8da3a73dd71d81aa8fa0dbdc7393ba5ca895121c8611481a9f176e48",
+      "actions_sha256": "e919ab2dc03a92c2d1a0d2e23e6967aaa09710a2454467196f5ba6d13b46d908",
+      "extensions_sha256": "85822a8ffe6dceded81941352dca737b531f74939b40500937b6c2545de5173a",
+      "expected": {
+        "requests": 3,
+        "requested_visits": 3,
+        "observed_requests": 2,
+        "completed_visits": 2,
+        "complete_on_time_visits": 1,
+        "generated": 2,
+        "on_time": 1,
+        "delivered": 2,
+        "late": 1,
+        "pending": 0,
+        "pending_kb": 0,
+        "sent_kb": 8000,
+        "processed": 0,
+        "extensions": {
+          "gw": {
+            "exposures": 2,
+            "covered_probability": 0.9,
+            "delivered_probability": 0.9,
+            "on_time_probability": 0.75
+          }
+        }
+      }
+    }
+  ]
+}

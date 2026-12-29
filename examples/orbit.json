@@ -1,0 +1,67 @@
+{
+  "geometry": {
+    "step_ms": 20000,
+    "refine_ms": 100,
+    "earth_radius_km": 6378.137,
+    "earth_margin_deg": 18.0,
+    "sun_avoid_deg": 45.0,
+    "moon_avoid_deg": 15.0
+  },
+  "orbits": {
+    "A": [
+      "1 99001U          24001.00000000  .00000000  00000-0  00000+0 0    08",
+      "2 99001  50.0000 100.0000 0004000   0.0000   0.0000 15.05000000    02"
+    ],
+    "B": [
+      "1 99002U          24001.00000000  .00000000  00000-0  00000+0 0    09",
+      "2 99002  50.0000 100.0000 0004000   0.0000 356.0000 15.05000000    07"
+    ]
+  },
+  "sites": {
+    "G": {"lon_deg": 0.0, "lat_deg": 0.0, "height_m": 0, "min_elevation_deg": 8}
+  },
+  "scenario": {
+    "schema": "astrofollow.scenario/v1",
+    "run_id": "synthetic_orbit",
+    "epoch_utc": "2024-01-01T00:00:00Z",
+    "horizon_ms": 6000000,
+    "acquisition_ms": 5000,
+    "continuation_ms": 0,
+    "lookahead_ms": 60000,
+    "satellites": {
+      "A": {
+        "role": "optical",
+        "capacity_kb": 1200000,
+        "power": {
+          "capacity_wh": 80, "initial_wh": 75, "base_w": 10,
+          "solar_w": 50, "slew_w": 20, "radio_w": 40, "cpu_w": 2
+        },
+        "attitude": {"rate_deg_s": 3, "accel_deg_s2": 1, "settle_ms": 2000},
+        "processor": {"rate_kb_s": 4000, "size_ratio": 0.5, "fidelity": 0.98}
+      },
+      "B": {
+        "role": "infrared",
+        "capacity_kb": 1000000,
+        "power": {
+          "capacity_wh": 60, "initial_wh": 55, "base_w": 10,
+          "solar_w": 40, "slew_w": 20, "radio_w": 35, "cpu_w": 2
+        },
+        "attitude": {"rate_deg_s": 2, "accel_deg_s2": 0.8, "settle_ms": 3000},
+        "processor": null
+      }
+    },
+    "stations": {"G": {"reserved": []}},
+    "links": [
+      {"sat": "A", "station": "G", "rate_kb_s": 1000},
+      {"sat": "B", "station": "G", "rate_kb_s": 1000}
+    ],
+    "requests": [
+      {
+        "id": "PULSE", "source_class": "GRB", "ra_deg": 110, "dec_deg": 10, "roll_deg": 0,
+        "release_ms": 0, "close_ms": 300000, "exposure_ms": 30000, "exposure_w": 30,
+        "visits": 1, "gap_ms": 0, "volume_kb": 30000, "ttl_ms": 180000,
+        "teams": [["A", "B"]]
+      }
+    ]
+  }
+}

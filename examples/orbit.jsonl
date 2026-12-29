@@ -1,0 +1,3 @@
+{"run_id":"synthetic_orbit","decision_id":"1@0","select":["obs/PULSE/A+B"]}
+{"run_id":"synthetic_orbit","decision_id":"2@30000","select":["tx/PULSE.1.A/G"]}
+{"run_id":"synthetic_orbit","decision_id":"3@65000","select":["tx/PULSE.1.B/G"]}

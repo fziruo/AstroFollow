@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrofollow"
+version = "0.4.0"
+authors = [{name = "fziruo"}]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["astronomy", "transients", "simulation", "satellites", "scheduling"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Astronomy",
+]
+description = "Event-driven simulator for time-domain observation and satellite data delivery"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+orbit = ["numpy>=1.26", "astropy>=7", "sgp4>=2.24"]
+skymap = ["numpy>=1.26", "astropy>=7", "astropy-healpix>=1.0"]
+
+[project.scripts]
+astrofollow = "astrofollow.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["astrofollow*"]

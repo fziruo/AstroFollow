@@ -1,0 +1,9 @@
+{"run_id":"paired-01","decision_id":"1@0","select":["obs/BURST/A+B"]}
+{"run_id":"paired-01","decision_id":"2@4000","select":["tx/BURST.1.A/G","cpu/BURST.1.B"]}
+{"run_id":"paired-01","decision_id":"3@7000","select":["obs/WATCH/A","tx/BURST.1.B/G"]}
+{"run_id":"paired-01","decision_id":"4@10000","select":["tx/BURST.1.A/G","cpu/WATCH.1.A"]}
+{"run_id":"paired-01","decision_id":"5@13000","select":["tx/WATCH.1.A/G"]}
+{"run_id":"paired-01","decision_id":"6@15000","select":[],"wake_ms":17000}
+{"run_id":"paired-01","decision_id":"7@17000","select":["obs/WATCH/A"]}
+{"run_id":"paired-01","decision_id":"8@19000","select":[]}
+{"run_id":"paired-01","decision_id":"9@20000","select":["tx/WATCH.2.A/G"]}

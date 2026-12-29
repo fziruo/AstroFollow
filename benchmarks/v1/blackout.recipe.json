@@ -1,0 +1,286 @@
+{
+  "schema": "astrofollow.campaign/v1",
+  "run_id": "af1-blackout",
+  "horizon_ms": 7200000,
+  "acquisition_ms": 10000,
+  "continuation_ms": 0,
+  "lookahead_ms": 120000,
+  "constellation": {
+    "epoch_utc": "2024-01-01T00:00:00Z",
+    "planes": 2,
+    "satellites_per_plane": 3,
+    "altitude_km": 550,
+    "inclination_deg": 53,
+    "raan_deg": 100,
+    "phase_deg": 0,
+    "phasing": 1,
+    "roles": [
+      "VIS",
+      "NIR",
+      "UV"
+    ],
+    "first_id": 90001
+  },
+  "profiles": {
+    "VIS": {
+      "capacity_kb": 1200000,
+      "power": {
+        "capacity_wh": 54,
+        "initial_wh": 45,
+        "base_w": 15,
+        "solar_w": 55,
+        "slew_w": 24,
+        "radio_w": 40,
+        "cpu_w": 6
+      },
+      "attitude": {
+        "rate_deg_s": 2.5,
+        "accel_deg_s2": 0.45,
+        "settle_ms": 6000
+      },
+      "processor": {
+        "rate_kb_min": 120000,
+        "size_ratio": 0.5,
+        "fidelity": 0.95
+      }
+    },
+    "NIR": {
+      "capacity_kb": 980000,
+      "power": {
+        "capacity_wh": 54,
+        "initial_wh": 45,
+        "base_w": 15,
+        "solar_w": 55,
+        "slew_w": 24,
+        "radio_w": 40,
+        "cpu_w": 6
+      },
+      "attitude": {
+        "rate_deg_s": 2.5,
+        "accel_deg_s2": 0.45,
+        "settle_ms": 6000
+      },
+      "processor": {
+        "rate_kb_min": 95000,
+        "size_ratio": 0.5,
+        "fidelity": 0.95
+      }
+    },
+    "UV": {
+      "capacity_kb": 850000,
+      "power": {
+        "capacity_wh": 54,
+        "initial_wh": 45,
+        "base_w": 15,
+        "solar_w": 55,
+        "slew_w": 24,
+        "radio_w": 40,
+        "cpu_w": 6
+      },
+      "attitude": {
+        "rate_deg_s": 2.5,
+        "accel_deg_s2": 0.45,
+        "settle_ms": 6000
+      },
+      "processor": {
+        "rate_kb_min": 75000,
+        "size_ratio": 0.5,
+        "fidelity": 0.95
+      }
+    }
+  },
+  "stations": {
+    "G1": {
+      "location": {
+        "lon_deg": 0,
+        "lat_deg": 0,
+        "height_m": 10,
+        "min_elevation_deg": 8
+      },
+      "reserved": [
+        [
+          0,
+          7200000
+        ]
+      ],
+      "rate_kb_s": 6000
+    },
+    "G2": {
+      "location": {
+        "lon_deg": 72,
+        "lat_deg": 38,
+        "height_m": 10,
+        "min_elevation_deg": 8
+      },
+      "reserved": [
+        [
+          0,
+          7200000
+        ]
+      ],
+      "rate_kb_s": 6000
+    },
+    "G3": {
+      "location": {
+        "lon_deg": -94,
+        "lat_deg": -42,
+        "height_m": 10,
+        "min_elevation_deg": 8
+      },
+      "reserved": [
+        [
+          0,
+          7200000
+        ]
+      ],
+      "rate_kb_s": 6000
+    },
+    "G4": {
+      "location": {
+        "lon_deg": 157,
+        "lat_deg": 12,
+        "height_m": 10,
+        "min_elevation_deg": 8
+      },
+      "reserved": [
+        [
+          0,
+          7200000
+        ]
+      ],
+      "rate_kb_s": 6000
+    }
+  },
+  "geometry": {
+    "step_ms": 20000,
+    "refine_ms": 250,
+    "earth_radius_km": 6378.137,
+    "earth_margin_deg": 12,
+    "sun_avoid_deg": 40,
+    "moon_avoid_deg": 12
+  },
+  "roll": {
+    "mode": "solar",
+    "reference_sat": "S001",
+    "epoch": "release",
+    "offset_deg": 0
+  },
+  "alerts": {
+    "seed": 60217,
+    "populations": [
+      {
+        "source_class": "GRB",
+        "count": 1,
+        "release_ms": [
+          0,
+          0
+        ],
+        "window_ms": 480000,
+        "visits": 1,
+        "gap_ms": 0,
+        "exposure_ms": 30000,
+        "exposure_w": 34,
+        "volume_kb": 360000,
+        "ttl_ms": 720000,
+        "roles": [
+          "VIS"
+        ],
+        "sky": {
+          "ra_deg": 110,
+          "dec_deg": 10,
+          "radius_deg": 2
+        }
+      },
+      {
+        "source_class": "AGN",
+        "count": 2,
+        "release_ms": [
+          60000,
+          720000
+        ],
+        "window_ms": 4800000,
+        "visits": 3,
+        "gap_ms": 720000,
+        "exposure_ms": 55000,
+        "exposure_w": 34,
+        "volume_kb": 240000,
+        "ttl_ms": 2700000,
+        "roles": [
+          "VIS"
+        ],
+        "sky": {
+          "ra_deg": 132,
+          "dec_deg": 18,
+          "radius_deg": 24
+        }
+      },
+      {
+        "source_class": "SN",
+        "count": 3,
+        "release_ms": [
+          480000,
+          3000000
+        ],
+        "window_ms": 2880000,
+        "visits": 1,
+        "gap_ms": 0,
+        "exposure_ms": 45000,
+        "exposure_w": 34,
+        "volume_kb": 180000,
+        "ttl_ms": 2100000,
+        "roles": [
+          "VIS",
+          "NIR"
+        ],
+        "sky": {
+          "ra_deg": 150,
+          "dec_deg": -22,
+          "radius_deg": 45
+        }
+      },
+      {
+        "source_class": "GRB",
+        "count": 4,
+        "release_ms": [
+          360000,
+          4320000
+        ],
+        "window_ms": 720000,
+        "visits": 1,
+        "gap_ms": 0,
+        "exposure_ms": 30000,
+        "exposure_w": 34,
+        "volume_kb": 150000,
+        "ttl_ms": 900000,
+        "roles": [
+          "UV"
+        ]
+      },
+      {
+        "source_class": "FLARE",
+        "count": 2,
+        "release_ms": [
+          1200000,
+          3120000
+        ],
+        "window_ms": 2100000,
+        "visits": 1,
+        "gap_ms": 0,
+        "exposure_ms": 40000,
+        "exposure_w": 34,
+        "volume_kb": 210000,
+        "ttl_ms": 1800000,
+        "roles": [
+          "VIS",
+          "NIR",
+          "UV"
+        ],
+        "sky": {
+          "ra_deg": 115,
+          "dec_deg": 30,
+          "radius_deg": 40
+        }
+      }
+    ]
+  }
+}

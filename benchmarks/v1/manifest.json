@@ -1,0 +1,72 @@
+{
+  "schema": "astrofollow.benchmark/v1",
+  "id": "followup-01",
+  "cases": [
+    {
+      "id": "open",
+      "recipe_sha256": "4f1a9cec61e0160b00271aa9037ded2dc038850b6515bbeaf612701d5ac7e577",
+      "scenario_sha256": "57fd5e8e961c5032a63ee2ac22e0536e525c4bc4a25563ea90fc62b22b8a4dbc",
+      "replies_sha256": "2eaec81e7c697c033812ec0b69056944506b7c55a4b1d4e1ab30b15c2eb2bd0e",
+      "actions_sha256": "4eaa31e1d1b6cad46ff3a7de4481bbb4f4d714b288ca5702f97eb4d59a404998",
+      "expected": {
+        "requests": 12,
+        "requested_visits": 16,
+        "observed_requests": 11,
+        "completed_visits": 12,
+        "complete_on_time_visits": 4,
+        "generated": 17,
+        "on_time": 8,
+        "delivered": 15,
+        "late": 7,
+        "pending": 2,
+        "pending_kb": 330000,
+        "sent_kb": 2835000,
+        "processed": 2
+      }
+    },
+    {
+      "id": "limited",
+      "recipe_sha256": "9e9fbea8471c7a5b7b1c712575cc7f57e1f34aa3aa5f7685327c40fe61e9c27c",
+      "scenario_sha256": "2a6d2034cb6e1d24a9d6edf75d228baf37d6ed4190a432c390165c1bec0dd8b6",
+      "replies_sha256": "590f6033a7e7fdaa4a5eebac179e2e45ba27479a52e75637ba8fe9f31c0cfe8d",
+      "actions_sha256": "fa1bb210e99e359db52458c471880aced36f497a98df4f6cb11511353299fa62",
+      "expected": {
+        "requests": 12,
+        "requested_visits": 16,
+        "observed_requests": 11,
+        "completed_visits": 12,
+        "complete_on_time_visits": 1,
+        "generated": 17,
+        "on_time": 3,
+        "delivered": 7,
+        "late": 4,
+        "pending": 10,
+        "pending_kb": 1521446,
+        "sent_kb": 1643554,
+        "processed": 2
+      }
+    },
+    {
+      "id": "blackout",
+      "recipe_sha256": "fb2469f9eab5749d994c1e9ab0ec38711b6a0a62d63c9ba04d28c71c2a9a335d",
+      "scenario_sha256": "834b634d87e73214e6f989c1ae5d36eee89a691cf000eec73debd16fceb99add",
+      "replies_sha256": "eb1f712b7864e6256ff3cd1025abda04a9a68d5b839b798fc8675645602b375b",
+      "actions_sha256": "4ac3395a263f59ffef476aa7f37ccb4e5f1cb567537088a1cc2cd82610c9f257",
+      "expected": {
+        "requests": 12,
+        "requested_visits": 16,
+        "observed_requests": 10,
+        "completed_visits": 11,
+        "complete_on_time_visits": 0,
+        "generated": 15,
+        "on_time": 0,
+        "delivered": 0,
+        "late": 0,
+        "pending": 15,
+        "pending_kb": 2805000,
+        "sent_kb": 0,
+        "processed": 2
+      }
+    }
+  ]
+}
