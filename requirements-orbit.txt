@@ -1,6 +1,8 @@
-# Offline geometry reference environment (Python 3.11)
+# Python 3.11 geometry stack. Install with --upgrade to refresh leap seconds.
+# The frozen 2024 scenarios used astropy-iers-data==0.2026.5.4.1.4.54.
+# To regenerate them with that historical table, pass the exact pin alongside -r.
 astropy==7.0.0
-astropy-iers-data==0.2026.5.4.1.4.54
+astropy-iers-data>=0.2026.5.4.1.4.54
 numpy==1.26.4
 sgp4==2.25
 pyerfa==2.0.1.5

@@ -29,7 +29,7 @@ python -m astrofollow benchmark benchmarks/coverage-v1
 
 ~~~sh
 python -m astrofollow benchmark benchmarks/v1
-python -m pip install -r requirements-orbit.txt
+python -m pip install --upgrade -r requirements-orbit.txt
 python -m astrofollow campaign benchmarks/v1/open.recipe.json -o runs/new.json
 python -m astrofollow validate runs/new.json
 ~~~
@@ -89,7 +89,7 @@ python -m astrofollow run runs/scene.json --interactive -o runs/result.json
 
 ### 自己计算轨道窗口
 
-轨道计算可在独立环境中使用 `python -m pip install ".[orbit]"`。复核本地样例所用的主要依赖版本见 [requirements-orbit.txt](requirements-orbit.txt)。从本地 FITS 导入定位图另有[可选依赖](docs/skymap.md)。
+轨道计算可在独立环境中使用 `python -m pip install ".[orbit]"`。上面的 `--upgrade` 命令在安装时更新地球定向和闰秒数据，之后的仿真仍可离线运行。[参考环境](requirements-orbit.txt)注明了历史基准使用的时间表版本。表版本会写入场景元数据，严格对比时请使用随包提供的冻结输入。从本地 FITS 导入定位图另有[可选依赖](docs/skymap.md)。
 
 ~~~sh
 python -m astrofollow prepare examples/orbit.json -o runs/prepared.json

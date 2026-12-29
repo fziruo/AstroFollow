@@ -49,6 +49,10 @@ python -m astrofollow prepare runs/template.json -o runs/rebuilt.json
 python -m astrofollow campaign benchmarks/v1/limited.recipe.json -o runs/limited.json
 ~~~
 
-Use the [reference environment](../../requirements-orbit.txt) with Python 3.11 for regeneration. Preserve the originals. Orbit metadata, calendar edges and floating-point roll may vary across library versions and systems. A regenerated input with a different fingerprint is a distinct scenario. Give modified recipes a new run ID and keep the original per-case manifests with any published results.
+For new computations, use Python 3.11 with `python -m pip install --upgrade -r requirements-orbit.txt`. This refreshes the local time tables at installation. Simulation itself runs offline.
+
+The frozen 2024 examples used the [reference numerical stack](../../requirements-orbit.txt) with `astropy-iers-data==0.2026.5.4.1.4.54`. To reconstruct that historical environment in isolation, append this exact dependency to the installation command. Its leap-second table has expired for current use, so a fresh cache can produce a stale-table warning. Use the prepared JSON files directly for exact benchmark comparisons.
+
+Preserve the originals. Orbit metadata, calendar edges and floating-point roll may vary across library versions and systems. A regenerated input with a different fingerprint is a distinct scenario. Give modified recipes a new run ID and keep the original per-case manifests with any published results.
 
 [Campaign fields](../../docs/campaign.md) · [Controller and metrics](../../docs/api.md) · [Assumptions behind the geometry](../../docs/geometry.en.md)

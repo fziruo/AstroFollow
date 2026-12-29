@@ -10,7 +10,7 @@ python -S -m astrofollow benchmark benchmarks/v1
 python -X utf8 demo.py --lang en
 ~~~
 
-For geometry development use Python 3.11 with `python -m pip install -r requirements-orbit.txt` and run `python -W error -m unittest discover -v` without `-S`. Check the full test output for unintended skips. The [CI workflow](.github/workflows/ci.yml) includes core, orbit and distribution jobs. It has read-only repository permissions and no deployment steps.
+For geometry development use Python 3.11 with `python -m pip install --upgrade -r requirements-orbit.txt` to refresh the local time tables. To exercise FITS imports, also run `python -m pip install -c requirements-orbit.txt "astropy-healpix>=1.0"`. Run `python -W error -m unittest discover -v` without `-S` and check the output for unintended skips. The [CI workflow](.github/workflows/ci.yml) includes core, orbit and distribution jobs. It has read-only repository permissions and no deployment steps.
 
 ## Changes to execution or data
 

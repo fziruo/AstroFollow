@@ -8,7 +8,7 @@ What happens after a transient alert arrives? AstroFollow checks which spacecraf
 
 ## Run the examples
 
-Use Python 3.11 or later from the source directory. The simulator, benchmarks, replay and audit need only the standard library. These commands run offline.
+Use Python 3.11 or later from the source directory. The simulator, benchmarks, replay and audit need only the standard library. These commands run offline. To install the library and CLI, run `python -m pip install .`.
 
 ~~~sh
 python demo.py --lang en
@@ -64,7 +64,7 @@ See the [wire format and Python example](docs/api.md) and [working subprocess te
 
 ## Generate a new campaign
 
-The optional orbit stack adds SGP4 propagation, celestial coordinates, solar roll and contact windows. Install from this source tree using `python -m pip install ".[orbit]"`. To reproduce the reference environment instead, use Python 3.11 with `python -m pip install -r requirements-orbit.txt` and run from the project directory.
+The optional orbit stack adds SGP4 propagation, celestial coordinates, solar roll and contact windows. Install it using `python -m pip install ".[orbit]"`. With Python 3.11, `python -m pip install --upgrade -r requirements-orbit.txt` installs the tested numerical stack and refreshes the Earth orientation and leap-second data. Propagation then runs offline. See [the reference environment](benchmarks/v1/README.md#rebuild-the-geometry-or-design-a-variant) for the historical table used by the frozen examples.
 
 ~~~sh
 python -m astrofollow campaign benchmarks/v1/open.recipe.json -o runs/campaign.json
